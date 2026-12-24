@@ -1220,3 +1220,22 @@ form button[disabled] { opacity: 0.6; cursor: wait; }
 @supports (overflow: clip) {
     html, body { overflow-x: clip; }
 }
+
+/* ---------- Smooth page-to-page transitions (Chrome, Edge, Safari 18+; others navigate normally) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* ---------- Reading progress bar (pure CSS, scroll-driven; hidden where unsupported) ---------- */
+.read-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block; position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000;
+    pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--blue), #4D6FFF);
+    animation: read-progress linear both; animation-timeline: scroll(root);
+  }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
